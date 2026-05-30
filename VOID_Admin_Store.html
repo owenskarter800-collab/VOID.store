@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOID Store Admin</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:1000px;margin:20px auto;padding:20px}
+input,button{padding:8px;margin:4px}
+.product{border:1px solid #ccc;padding:10px;margin:10px 0}
+img{max-width:150px}
+</style>
+</head>
+<body>
+<h1>VOID Store</h1>
+
+<h2>Admin Login</h2>
+<input type="password" id="pw" placeholder="Password">
+<button onclick="login()">Login</button>
+
+<div id="admin" style="display:none;">
+<h2>Add Product</h2>
+<input id="name" placeholder="Product Name">
+<input id="price" placeholder="Price">
+<input id="image" placeholder="Image URL">
+<button onclick="addProduct()">Add Product</button>
+</div>
+
+<h2>Products</h2>
+<div id="products"></div>
+
+<script>
+const PASSWORD="VOID2026";
+
+function login(){
+ if(document.getElementById("pw").value===PASSWORD){
+   document.getElementById("admin").style.display="block";
+   alert("Logged in!");
+ } else alert("Wrong password");
+}
+
+let products=JSON.parse(localStorage.getItem("products")||"[]");
+
+function save(){
+ localStorage.setItem("products",JSON.stringify(products));
+ render();
+}
+
+function addProduct(){
+ products.push({
+   name:name.value,
+   price:price.value,
+   image:image.value
+ });
+ save();
+}
+
+function del(i){
+ products.splice(i,1);
+ save();
+}
+
+function render(){
+ const box=document.getElementById("products");
+ box.innerHTML="";
+ products.forEach((p,i)=>{
+   box.innerHTML += `
+   <div class="product">
+   <img src="${p.image}" alt="">
+   <h3>${p.name}</h3>
+   <p>$${p.price}</p>
+   <button onclick="del(${i})">Delete</button>
+   </div>`;
+ });
+}
+render();
+</script>
+</body>
+</html>
